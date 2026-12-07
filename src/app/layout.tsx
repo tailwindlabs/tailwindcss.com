@@ -161,7 +161,7 @@ export default async function RootLayout({
         <meta name="application-name" content="Tailwind CSS" />
         <meta name="msapplication-TileColor" content="#38bdf8" />
         <meta name="msapplication-config" content={v("/favicons/browserconfig.xml")} />
-        <script type="text/javascript" dangerouslySetInnerHTML={{ __html: darkModeScript }}></script>
+        <script dangerouslySetInnerHTML={{ __html: darkModeScript }}></script>
         {/*
           We inject the script via the <Script/> tag again, since we found the regular `<script>`
           tag to not execute when rendering a not-found page.
