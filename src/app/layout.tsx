@@ -134,6 +134,9 @@ export const metadata: Metadata = {
   },
   description:
     "Tailwind CSS is a utility-first CSS framework for rapidly building modern websites without ever leaving your HTML.",
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default async function RootLayout({
