@@ -306,6 +306,163 @@ Defining new theme variables in these namespaces will make new corresponding uti
 </table>
 }
 
+The namespaces above are the ones most projects need, but they aren't the only ones. Many utilities also read theme variables from a more specific namespace, so you can add a value to just one family of utilities without creating it everywhere else. For example, `--width-sidebar` creates `w-sidebar` but not `p-sidebar` or `m-sidebar`, the way `--spacing-sidebar` would:
+
+```css
+/* [!code filename:app.css] */
+@import "tailwindcss";
+
+@theme {
+  --width-sidebar: 16rem;
+  --opacity-disabled: 0.5;
+  --transition-duration-fast: 90ms;
+}
+```
+
+Here are the other namespaces that utilities read from:
+
+{
+
+<table>
+  <thead>
+    <tr>
+      <th>Namespace</th>
+      <th>Utility classes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--width-*</code><br /><code>--height-*</code><br /><code>--size-*</code>
+      </td>
+      <td>
+        Width and height utilities like <code>w-sidebar</code>, <code>h-control</code>, and <code>size-icon</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--min-width-*</code><br /><code>--max-width-*</code><br /><code>--min-height-*</code><br /><code>--max-height-*</code>
+      </td>
+      <td>
+        Min/max size utilities like <code>min-w-card</code> and <code>max-h-dialog</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--margin-*</code><br /><code>--padding-*</code><br /><code>--gap-*</code><br /><code>--inset-*</code>
+      </td>
+      <td>
+        Margin, padding, gap, and inset utilities like <code>m-gutter</code>, <code>p-card</code>, <code>gap-section</code>, and <code>top-header</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--scroll-margin-*</code><br /><code>--scroll-padding-*</code><br /><code>--border-spacing-*</code><br /><code>--flex-basis-*</code><br /><code>--text-indent-*</code>
+      </td>
+      <td>
+        Utilities like <code>scroll-mt-header</code>, <code>border-spacing-cell</code>, <code>basis-sidebar</code>, and <code>indent-paragraph</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--background-color-*</code><br /><code>--text-color-*</code><br /><code>--border-color-*</code><br /><code>--outline-color-*</code><br /><code>--ring-color-*</code>
+      </td>
+      <td>
+        Color utilities scoped to a single property, like <code>bg-surface</code> or <code>text-muted</code>, without also creating every other color utility
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--accent-color-*</code><br /><code>--caret-color-*</code><br /><code>--placeholder-color-*</code><br /><code>--fill-*</code><br /><code>--stroke-*</code>
+      </td>
+      <td>
+        Utilities like <code>accent-brand</code>, <code>caret-brand</code>, <code>placeholder-muted</code>, <code>fill-icon</code>, and <code>stroke-icon</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--opacity-*</code><br /><code>--backdrop-opacity-*</code>
+      </td>
+      <td>
+        Opacity utilities like <code>opacity-disabled</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--transition-duration-*</code><br /><code>--transition-delay-*</code><br /><code>--transition-property-*</code>
+      </td>
+      <td>
+        Transition utilities like <code>duration-fast</code>, <code>delay-short</code>, and <code>transition-layout</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--scale-*</code><br /><code>--rotate-*</code><br /><code>--skew-*</code><br /><code>--translate-*</code><br /><code>--transform-origin-*</code>
+      </td>
+      <td>
+        Transform utilities like <code>scale-press</code>, <code>rotate-tilt</code>, and <code>origin-hinge</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--perspective-origin-*</code><br /><code>--object-position-*</code>
+      </td>
+      <td>
+        Utilities like <code>perspective-origin-card</code> and <code>object-focus</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--brightness-*</code><br /><code>--contrast-*</code><br /><code>--grayscale-*</code><br /><code>--hue-rotate-*</code><br /><code>--invert-*</code><br /><code>--saturate-*</code><br /><code>--sepia-*</code>
+      </td>
+      <td>
+        Filter utilities like <code>brightness-dim</code>; each also has a <code>--backdrop-*</code> counterpart, like <code>--backdrop-brightness-*</code>, for the backdrop filter utilities
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--grid-template-columns-*</code><br /><code>--grid-template-rows-*</code><br /><code>--grid-auto-columns-*</code><br /><code>--grid-auto-rows-*</code>
+      </td>
+      <td>
+        Grid utilities like <code>grid-cols-layout</code> and <code>auto-rows-card</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--grid-column-*</code><br /><code>--grid-row-*</code>
+      </td>
+      <td>
+        Grid placement utilities like <code>col-main</code> and <code>row-header</code>, plus <code>-start-*</code> and <code>-end-*</code> namespaces for <code>col-start-*</code>, <code>row-end-*</code>, and similar
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--z-index-*</code><br /><code>--order-*</code><br /><code>--columns-*</code><br /><code>--line-clamp-*</code>
+      </td>
+      <td>
+        Utilities like <code>z-modal</code>, <code>order-first-item</code>, <code>columns-article</code>, and <code>line-clamp-preview</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--cursor-*</code><br /><code>--list-style-type-*</code><br /><code>--list-style-image-*</code>
+      </td>
+      <td>
+        Utilities like <code>cursor-grab-hand</code>, <code>list-roman</code>, and <code>list-image-check</code>
+      </td>
+    </tr>
+    <tr>
+      <td className="whitespace-nowrap">
+        <code>--outline-offset-*</code><br /><code>--ring-offset-width-*</code><br /><code>--text-decoration-thickness-*</code><br /><code>--text-underline-offset-*</code>
+      </td>
+      <td>
+        Utilities like <code>outline-offset-focus</code>, <code>ring-offset-focus</code>, <code>decoration-thick</code>, and <code>underline-offset-link</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+}
+
 For a list of all of the default theme variables, see the [default theme variable reference](#default-theme-variable-reference).
 
 ### Default theme variables
