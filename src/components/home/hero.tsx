@@ -246,7 +246,7 @@ const Hero: React.FC = () => {
                       <span className="line">
                         <span>{"    "}</span>
                         <span style={SYMBOL}>&lt;</span>
-                        <span style={ELEMENT}>span</span>
+                        <span style={ELEMENT}>h2</span>
                         <TypeWord
                           isTyping={isTyping}
                           word={` class="text-2xl font-medium"`}
@@ -258,13 +258,13 @@ const Hero: React.FC = () => {
                         <span style={SYMBOL}>&gt;</span>
                         <span style={{ color: "var(--color-slate-50)" }}>Class Warfare</span>
                         <span style={SYMBOL}>&lt;/</span>
-                        <span style={ELEMENT}>span</span>
+                        <span style={ELEMENT}>h2</span>
                         <span style={SYMBOL}>&gt;</span>
                       </span>
                       <span className="line">
                         <span>{"    "}</span>
                         <span style={SYMBOL}>&lt;</span>
-                        <span style={ELEMENT}>span</span>
+                        <span style={ELEMENT}>p</span>
                         <TypeWord
                           isTyping={isTyping}
                           word={` class="font-medium text-sky-500"`}
@@ -276,7 +276,7 @@ const Hero: React.FC = () => {
                         <span style={SYMBOL}>&gt;</span>
                         <span style={{ color: "var(--color-slate-50)" }}>The Anti-Patterns</span>
                         <span style={SYMBOL}>&lt;/</span>
-                        <span style={ELEMENT}>span</span>
+                        <span style={ELEMENT}>p</span>
                         <span style={SYMBOL}>&gt;</span>
                       </span>
                       <span className="line">
@@ -431,7 +431,7 @@ function Example({ step }: { step: number }) {
           layout={true}
           transition={TRANSITION}
         >
-          <motion.span
+          <motion.h2
             layout="position"
             transition={TRANSITION}
             className={clsx(
@@ -440,8 +440,8 @@ function Example({ step }: { step: number }) {
             )}
           >
             Class Warfare
-          </motion.span>
-          <motion.span
+          </motion.h2>
+          <motion.p
             transition={TRANSITION}
             layout="position"
             className={clsx(
@@ -450,7 +450,7 @@ function Example({ step }: { step: number }) {
             )}
           >
             The Anti-Patterns
-          </motion.span>
+          </motion.p>
           <motion.span
             layout="position"
             transition={TRANSITION}
